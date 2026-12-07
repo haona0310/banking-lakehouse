@@ -1,0 +1,7 @@
+# Bí mật — KHÔNG BAO GIỜ commit
+.env
+
+# Dữ liệu sinh ra (tái tạo được bằng script + seed)
+data/
+*.parquet
+
