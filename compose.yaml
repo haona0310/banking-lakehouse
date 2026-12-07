@@ -29,7 +29,7 @@ services:
       AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
       AWS_REGION: ${AWS_REGION}
     ports:
-      - "4042:4040"   # Spark UI khi job chạy; 4040/4041 đã dùng bởi container khóa học
+      - "4042:4040"   # Spark UI khi job chạy; 4040/4041 
     volumes:
       - ./:/home/spark/project
       - ./conf/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf
