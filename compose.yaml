@@ -1,0 +1,41 @@
+# ═══════════════════════════════════════════════════════════════════
+#  Banking Lakehouse — container client của dự án
+#
+#  Hạ tầng (Postgres, MinIO, Iceberg REST, Spark master/worker) được
+#  TÁI SỬ DỤNG từ môi trường khóa học (lab/phase1-b1-b5). File này chỉ
+#  thêm 1 container để chạy code của dự án, gắn vào network có sẵn.
+#
+#  Thứ tự chạy:
+#    1. Trong lab/phase1-b1-b5:   docker compose up -d   (tạo network + hạ tầng)
+#    2. Trong thư mục này:        docker compose up -d   (bật banking-client)
+#    3. Chạy job:  docker exec -it banking-client spark-submit /home/spark/project/jobs/<file>.py
+#
+#  KHÔNG chạy "docker compose down -v" ở thư mục khóa học: sẽ xóa volume
+#  Postgres, mất cả dữ liệu nguồn lẫn catalog Iceberg.
+# ═══════════════════════════════════════════════════════════════════
+
+services:
+  banking-client:
+    # Dùng lại image đã build ở khóa học (Spark 3.5.0, Iceberg 1.4.3, PG JDBC 42.7.3)
+    image: lakehouse-jupyter:3.5.0-jlab4.3.8
+    container_name: banking-client
+    # Giữ container chạy nền để "docker exec" vào chạy spark-submit
+    command: ["bash", "-c", "tail -f /dev/null"]
+    env_file:
+      - .env
+    environment:
+      # AWS SDK (dùng cho MinIO) đọc credential từ các biến này
+      AWS_ACCESS_KEY_ID: ${MINIO_ROOT_USER}
+      AWS_SECRET_ACCESS_KEY: ${MINIO_ROOT_PASSWORD}
+      AWS_REGION: ${AWS_REGION}
+    ports:
+      - "4042:4040"   # Spark UI khi job chạy; 4040/4041 đã dùng bởi container khóa học
+    volumes:
+      - ./:/home/spark/project
+      - ./conf/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf
+    networks:
+      - lakehouse-net-cole
+
+networks:
+  lakehouse-net-cole:
+    external: true   # network do compose Phase 1 tạo; không tạo mới

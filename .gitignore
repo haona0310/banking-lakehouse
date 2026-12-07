@@ -5,3 +5,18 @@
 data/
 *.parquet
 
+
+# Python / công cụ
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Spark local
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Nhật ký tiến độ cá nhân — chỉ giữ local
+docs/progress.md
