@@ -1,6 +1,6 @@
 """
 DE-04 Silver — banking_bronze.transactions → banking_silver.transactions (+ quarantine)
-=====================================================================================
+
 Bảng duy nhất có dòng lỗi phải CÁCH LY (quarantine). Chạy SAU silver_accounts.
 
 Các bước (thứ tự quan trọng):

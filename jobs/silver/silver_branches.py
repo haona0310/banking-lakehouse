@@ -1,6 +1,6 @@
 """
 DE-04 Silver — banking_bronze.branches → banking_silver.branches
-================================================================
+
 Làm sạch: TRIM, thống nhất tên tỉnh, bỏ bản sao. Bảng nhỏ, không có dòng lỗi cần cách ly.
 
 Chạy:

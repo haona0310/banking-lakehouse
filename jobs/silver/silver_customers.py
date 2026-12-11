@@ -1,6 +1,6 @@
 """
 DE-04 Silver — banking_bronze.customers → banking_silver.customers
-==================================================================
+
 Làm sạch: TRIM, email rỗng/'N/A' → NULL, đổi kiểu ngày sinh, bỏ bản sao.
 Gắn cờ (KHÔNG loại bỏ) email sai định dạng — email sai không làm sai giao dịch.
 

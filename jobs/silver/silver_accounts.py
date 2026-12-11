@@ -1,6 +1,6 @@
 """
 DE-04 Silver — banking_bronze.accounts → banking_silver.accounts
-================================================================
+
 Làm sạch: TRIM mã, account_type/status về chữ thường, đổi kiểu ngày mở, bỏ bản sao.
 
 Vì sao TRIM account_id quan trọng? Bronze có ' ACC000123 '. Không TRIM thì giao dịch
