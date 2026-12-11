@@ -20,7 +20,7 @@ derby.log
 
 # Nhật ký tiến độ cá nhân — chỉ giữ local
 docs/progress.md
-sql\HUONG_DAN_TAO_BANG.md
+sql/HUONG_DAN_TAO_BANG.md
 
 # Tài liệu thiết kế dạng Excel — chỉ giữ local
 docs/*.xlsx
