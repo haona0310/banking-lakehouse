@@ -12,7 +12,7 @@ Kết quả:
 
 Nguyên tắc:
     - Seed cố định (SEED = 42) → chạy lại ra ĐÚNG dữ liệu cũ.
-    - Chỉ dùng thư viện chuẩn + pandas/psycopg2 (có sẵn trong image khóa học), không cần Faker.
+    - Chỉ dùng thư viện chuẩn + pandas/psycopg2 (có sẵn trong image Spark của dự án), không cần Faker.
     - Giao dịch "bình thường" < 300 triệu → cảnh báo AML chỉ đến từ kịch bản đã gieo.
     - Kịch bản rủi ro là dữ liệu HỢP LỆ → nằm trong core, không phải lỗi.
 """

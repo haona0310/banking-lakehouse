@@ -1,24 +1,20 @@
-# ═══════════════════════════════════════════════════════════════════
 #  Banking Lakehouse — container client của dự án
 #
 #  Hạ tầng (Postgres, MinIO, Iceberg REST) được
-#  TÁI SỬ DỤNG từ môi trường khóa học (lab/phase1-b1-b5). File này chỉ
+#  TÁI SỬ DỤNG từ môi trường Docker tham khảo (không kèm trong repo). File này chỉ
 #  thêm 1 container chạy Spark LOCAL MODE (xem conf/spark-defaults.conf),
 #  gắn vào network có sẵn.
 #
 #  Thứ tự chạy:
-#    1. Trong lab/phase1-b1-b5 (chỉ bật 4 service cần thiết, INF-01):
+#    1. Trong thư mục hạ tầng tham khảo (chỉ bật 4 service cần thiết):
 #         docker compose up -d postgres-cole minio-cole minio-init-cole iceberg-rest-cole
 #    2. Trong thư mục này:        docker compose up -d   (bật banking-client)
 #    3. Chạy job:  docker exec -it banking-client spark-submit /home/spark/project/jobs/<file>.py
-#
-#  KHÔNG chạy "docker compose down -v" ở thư mục khóa học: sẽ xóa volume
-#  Postgres, mất cả dữ liệu nguồn lẫn catalog Iceberg.
-# ═══════════════════════════════════════════════════════════════════
+
 
 services:
   banking-client:
-    # Dùng lại image đã build ở khóa học (Spark 3.5.0, Iceberg 1.4.3, PG JDBC 42.7.3)
+    # Dùng lại image Spark đã build từ cấu hình tham khảo (Spark 3.5.0, Iceberg 1.4.3, PG JDBC 42.7.3)
     image: lakehouse-jupyter:3.5.0-jlab4.3.8
     container_name: banking-client
     # Giữ container chạy nền để "docker exec" vào chạy spark-submit
@@ -40,4 +36,4 @@ services:
 
 networks:
   lakehouse-net-cole:
-    external: true   # network do compose Phase 1 tạo; không tạo mới
+    external: true   # network do compose của hạ tầng tham khảo tạo; không tạo mới

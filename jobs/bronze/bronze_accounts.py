@@ -18,7 +18,7 @@ SOURCE_TABLE = "banking_db.landing.accounts"
 TARGET_NS = "lakehouse.banking_bronze"
 TARGET_TABLE = f"{TARGET_NS}.accounts"
 
-# Mật khẩu đọc từ biến môi trường (file .env) — KHÔNG ghi thẳng vào code như lab mẫu
+# Mật khẩu đọc từ biến môi trường (file .env) — KHÔNG ghi thẳng mật khẩu vào code
 JDBC_URL = f"jdbc:postgresql://postgres-cole:5432/{os.environ['BANKING_DB']}"
 JDBC_PROPS = {
     "user":     os.environ["POSTGRES_USER"],
