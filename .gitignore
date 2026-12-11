@@ -23,3 +23,9 @@ docs/progress.md
 
 # Tài liệu thiết kế dạng Excel — chỉ giữ local
 docs/*.xlsx
+
+# Cấu hình cá nhân của Claude/IDE — có thể chứa quyền, đường dẫn máy
+.claude/
+
+# Script kiểm tra môi trường — chỉ giữ local
+jobs/smoke_test.py

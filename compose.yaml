@@ -1,12 +1,14 @@
 # ═══════════════════════════════════════════════════════════════════
 #  Banking Lakehouse — container client của dự án
 #
-#  Hạ tầng (Postgres, MinIO, Iceberg REST, Spark master/worker) được
+#  Hạ tầng (Postgres, MinIO, Iceberg REST) được
 #  TÁI SỬ DỤNG từ môi trường khóa học (lab/phase1-b1-b5). File này chỉ
-#  thêm 1 container để chạy code của dự án, gắn vào network có sẵn.
+#  thêm 1 container chạy Spark LOCAL MODE (xem conf/spark-defaults.conf),
+#  gắn vào network có sẵn.
 #
 #  Thứ tự chạy:
-#    1. Trong lab/phase1-b1-b5:   docker compose up -d   (tạo network + hạ tầng)
+#    1. Trong lab/phase1-b1-b5 (chỉ bật 4 service cần thiết, INF-01):
+#         docker compose up -d postgres-cole minio-cole minio-init-cole iceberg-rest-cole
 #    2. Trong thư mục này:        docker compose up -d   (bật banking-client)
 #    3. Chạy job:  docker exec -it banking-client spark-submit /home/spark/project/jobs/<file>.py
 #
