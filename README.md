@@ -77,9 +77,9 @@ PostgreSQL · Apache Spark (PySpark) · Apache Iceberg + REST catalog · MinIO �
 ```text
 sql/                  Tạo bảng nguồn (core, landing)
 data_generator/       Sinh dữ liệu sạch; gieo lỗi vào landing
-jobs/bronze/          Extract:   landing → Bronze
-jobs/silver/          Transform: Bronze → Silver + quarantine
-jobs/gold/            Load:      Silver → 3 bảng Gold
+jobs/bronze/          Landing → Bronze
+jobs/silver/          Bronze → Silver + quarantine
+jobs/gold/            Silver → 3 bảng Gold
 tests/                Đối soát xuyên tầng
 ```
 
